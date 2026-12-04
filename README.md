@@ -24,8 +24,17 @@ Designed to work standalone in GLPI and integrate fail-open with [`glpi-realtime
 - **Automated Shift Handover Report** (`HandoverReport`)
   - Summarizes outgoing/incoming responders, active P1 tickets, unresolved escalations, and open `glpi-warroom` incidents in Markdown and JSON.
   - Optional AI briefing via `glpi-hive` (`ai:jobs`) with **mandatory secret redaction** (tokens, passwords, private keys, JWTs, URL credentials) before any payload leaves GLPI.
+- **RFC 5545 iCalendar (`.ics`) Exporter** (`IcalExporter`)
+  - Standards-compliant `VCALENDAR` / `VEVENT` feeds for personal or team schedules/rotations (UTC timestamps, CRLF endings, UTF-8-safe 75-octet folding, RFC 5545 text escaping, deterministic `UID`s, DST-safe transitions) compatible with Outlook, Thunderbird, Nextcloud, Google Calendar, and Apple Calendar.
+- **Follow-the-Sun Multi-Timezone Scheduler** (`FollowTheSunScheduler`)
+  - Chains regional schedules/rotations (e.g. EMEA `Europe/Paris`, AMER `America/New_York`, APAC `Asia/Tokyo`) across local business hours with exact 24/7 continuity validation and uncovered gap-minute detection.
+- **On-Call Fatigue & Fairness Analyzer** (`FatigueAnalyzer`)
+  - Tracks night pages (22:00–07:00), weekend hours, consecutive on-call days, and back-to-back shifts to compute a deterministic fatigue score (`healthy`, `watch`, `burnout_risk`), Jain's fairness index, and shift-swap recommendations.
+- **Native GLPI 11 & 12 Tabler UI** (`front/schedule.php`, `front/config.form.php`)
+  - "Who is on call right now" hero card (Primary, Backup, Escalation policy), weekly/monthly rotation timeline with override & holiday badges, Fatigue/Fairness KPI cards, 1-click `.ics` download, and Shift Handover Markdown export.
+  - Strict CSP (`script-src 'self'`, `style-src 'self'`, zero inline scripts/styles/handlers).
 - **GLPI 11 & 12 Security**
-  - Fail-open `setup.php` and hook handlers.
+  - Fail-open `setup.php` and hook handlers, guarded `Hooks::CSRF_COMPLIANT` and GLPI 12 CSRF helpers.
   - Secrets encrypted at rest via `Hooks::SECURED_CONFIGS`.
   - HTTPS-only n8n webhook URL validation and constant-time HMAC signature verification (`hash_equals`).
 

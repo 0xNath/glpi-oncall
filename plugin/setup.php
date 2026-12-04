@@ -29,7 +29,7 @@ declare(strict_types=1);
 use Glpi\Plugin\Hooks;
 use GlpiPlugin\Oncall\Config;
 
-define('PLUGIN_ONCALL_VERSION', '0.1.0');
+define('PLUGIN_ONCALL_VERSION', '0.2.0');
 define('PLUGIN_ONCALL_MIN_GLPI', '11.0.0');
 define('PLUGIN_ONCALL_MAX_GLPI', '12.99.99');
 

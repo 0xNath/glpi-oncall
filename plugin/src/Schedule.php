@@ -65,6 +65,16 @@ final class Schedule
     }
 
     /**
+     * Return all schedules registered in memory.
+     *
+     * @return array<int, self>
+     */
+    public static function allRegistered(): array
+    {
+        return self::$registry;
+    }
+
+    /**
      * Deterministic lookup of who is on call (primary + secondary) for a GLPI group at a timestamp.
      *
      * @return array{
@@ -110,10 +120,34 @@ final class Schedule
         return $this->rotations[$tier] ?? null;
     }
 
+    /**
+     * @return array<string, Rotation>
+     */
+    public function getRotations(): array
+    {
+        return $this->rotations;
+    }
+
     public function addOverride(Override $override): self
     {
         $this->overrides[] = $override;
         return $this;
+    }
+
+    /**
+     * @return list<Override>
+     */
+    public function getOverrides(): array
+    {
+        return $this->overrides;
+    }
+
+    /**
+     * @return array<string, array{name: string, primary_user_id: ?int, secondary_user_id: ?int}>
+     */
+    public function getHolidays(): array
+    {
+        return $this->holidays;
     }
 
     /**

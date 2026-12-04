@@ -5,6 +5,19 @@ All notable changes to `glpi-oncall` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- **RFC 5545 iCalendar (`.ics`) Exporter** (`IcalExporter`): generates RFC 5545 `VCALENDAR` / `VEVENT` feeds for any user or team schedule/rotation with UTC `DTSTART`/`DTEND`/`DTSTAMP`, strict CRLF (`\r\n`) line endings, UTF-8-safe 75-octet line folding, escaped `SUMMARY`/`DESCRIPTION`, deterministic `UID`s, and DST-safe boundary transitions.
+- **Follow-the-Sun Multi-Timezone Scheduler** (`FollowTheSunScheduler`): chains regional rotations/schedules (e.g. EMEA `Europe/Paris`, AMER `America/New_York`, APAC `Asia/Tokyo`) with exact UTC interval sweep-line 24/7 continuity validation, uncovered gap-minute detection (including DST mismatch gaps), and overlap priority tie-breaking.
+- **On-Call Fatigue & Fairness Analyzer** (`FatigueAnalyzer`): evaluates night pages (22:00–07:00 local time), weekend hours, consecutive on-call days, and back-to-back shifts per responder to compute a deterministic fatigue risk score (`healthy`, `watch`, `burnout_risk`), Jain's team fairness index, and actionable shift-swap recommendations.
+- **Native GLPI 11 & 12 Tabler Schedule & Config UI** (`front/config.form.php`, `front/schedule.php`, `public/css/oncall.css`, `public/js/oncall.js`):
+  - Full plugin configuration form with guarded GLPI 12 CSRF helpers and preserved `Hooks::SECURED_CONFIGS` secrets.
+  - Schedule dashboard featuring a "Who is on call right now" hero card (Primary, Backup, Escalation policy), weekly/monthly rotation timeline table with override & holiday badges, Fatigue/Fairness KPI cards, 1-click `.ics` download, and Shift Handover Markdown export/copy.
+  - Strict CSP compliant (`script-src 'self'`, `style-src 'self'`, zero inline `<script>`, `<style>`, `style=`, or inline event handlers).
+- Unit test suites `plugin/tests/ical_exporter_test.php`, `plugin/tests/follow_the_sun_test.php`, and `plugin/tests/fatigue_analyzer_test.php`.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
