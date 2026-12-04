@@ -9,6 +9,12 @@
 
 Designed to work standalone in GLPI and integrate fail-open with [`glpi-realtime`](https://github.com/0xNath/glpi-realtime), `glpi-warroom`, `glpi-chatbridge`, `glpi-hive`, and [n8n](https://n8n.io/) (SMS/voice paging).
 
+## Screenshots (GLPI 12)
+
+| On-Call Schedule & Fatigue/Fairness Dashboard (`front/schedule.php`) | Plugin Configuration (`front/config.form.php`) |
+|---|---|
+| ![GLPI 12 On-Call Schedule with active responders, escalation policy, fairness KPIs and 7-day timeline](docs/img/schedule.png) | ![GLPI 12 On-Call plugin configuration](docs/img/config.png) |
+
 ## Features
 
 - **Rotations & Overrides** (`Schedule`, `Rotation`, `Override`)
