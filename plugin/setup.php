@@ -43,7 +43,9 @@ function plugin_init_oncall(): void
 {
     global $PLUGIN_HOOKS;
 
-    $PLUGIN_HOOKS['csrf_compliant']['oncall'] = true;
+    if (!class_exists(Hooks::class) || defined(Hooks::class . '::CSRF_COMPLIANT')) {
+        $PLUGIN_HOOKS['csrf_compliant']['oncall'] = true;
+    }
 
     try {
         $securedHook = class_exists(Hooks::class) ? Hooks::SECURED_CONFIGS : 'secured_configs';
@@ -56,7 +58,7 @@ function plugin_init_oncall(): void
             'Ticket' => 'plugin_oncall_item_update',
         ];
 
-        if (class_exists(\Plugin::class) && \Plugin::isPluginActive('oncall')) {
+        if (class_exists(\Plugin::class) && \Plugin::isPluginActive('oncall') && is_file(__DIR__ . '/front/config.form.php')) {
             $PLUGIN_HOOKS['config_page']['oncall'] = 'front/config.form.php';
         }
     } catch (\Throwable $e) {
