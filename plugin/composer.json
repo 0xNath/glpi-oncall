@@ -1,0 +1,17 @@
+{
+    "name": "0xnath/glpi-oncall",
+    "description": "On-call rotations, P1 escalation engine, and automated shift handover plugin for GLPI 11 & 12",
+    "type": "glpi-plugin",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "GlpiPlugin\\Oncall\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
